@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+
+<html lang="en">
+
+<head>
+
+<meta charset="UTF-8">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>JARVIS AI</title>
+
+<style>
+
+*{box-sizing:border-box}
+
+body{
+
+ margin:0;background:#020914;color:#5deaff;
+
+ font-family:Arial,sans-serif;text-align:center;
+
+ min-height:100vh;padding:25px;
+
+}
+
+h1{letter-spacing:9px;font-size:38px;text-shadow:0 0 20px #00cfff}
+
+.subtitle{color:#8baebd;letter-spacing:3px}
+
+.reactor{
+
+ width:145px;height:145px;border:4px solid #36eaff;
+
+ border-radius:50%;margin:35px auto;
+
+ box-shadow:0 0 25px #00cfff,inset 0 0 25px #00cfff;
+
+ display:grid;place-items:center;
+
+ animation:pulse 2s infinite;
+
+}
+
+.core{width:65px;height:65px;border-radius:50%;background:#a8faff;box-shadow:0 0 30px #00eaff}
+
+@keyframes pulse{50%{transform:scale(1.07);box-shadow:0 0 45px #00cfff}}
+
+button{
+
+ background:transparent;color:#5deaff;border:1px solid #36eaff;
+
+ padding:15px 25px;margin:8px;border-radius:8px;font-size:16px;
+
+}
+
+button:active{background:#07536a}
+
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:15px;margin-top:35px}
+
+.panel{border:1px solid #147b91;padding:22px;border-radius:12px;background:#061626}
+
+.panel h2{font-size:16px;letter-spacing:2px}
+
+#clock{font-size:25px;margin:20px}
+
+#status{color:#b4dce6}
+
+</style>
+
+</head>
+
+<body>
+
+<h1>J.A.R.V.I.S</h1>
+
+<div class="subtitle">PERSONAL AI INTERFACE</div>
+
+<div id="clock"></div>
+
+<div class="reactor"><div class="core"></div></div>
+
+<h2 id="greeting">GOOD DAY. SYSTEM ONLINE.</h2>
+
+<p id="status">Awaiting your command, Sir.</p>
+
+<button onclick="speak()">ACTIVATE VOICE</button>
+
+<button onclick="listen()">TALK TO JARVIS</button>
+
+<div class="grid">
+
+<div class="panel">
+
+<h2>WEATHER</h2>
+
+<p>Weather module ready</p>
+
+</div>
+
+<div class="panel">
+
+<h2>WORLD NEWS</h2>
+
+<p>News module ready</p>
+
+</div>
+
+<div class="panel">
+
+<h2>TECHNOLOGY</h2>
+
+<p>Technology module ready</p>
+
+</div>
+
+<div class="panel">
+
+<h2>SYSTEM STATUS</h2>
+
+<p>ALL SYSTEMS STANDBY</p>
+
+</div>
+
+</div>
+
+<script>
+
+function updateClock(){
+
+ document.getElementById("clock").textContent=
+
+ new Date().toLocaleTimeString();
+
+}
+
+setInterval(updateClock,1000);
+
+updateClock();
+
+function speak(){
+
+ const msg=new SpeechSynthesisUtterance(
+
+ "Good day. I am Jarvis. All systems are standing by."
+
+ );
+
+ msg.rate=0.9;
+
+ speechSynthesis.speak(msg);
+
+}
+
+function listen(){
+
+ if(!("webkitSpeechRecognition" in window)){
+
+ document.getElementById("status").textContent=
+
+ "Voice recognition is not supported in this browser.";
+
+ return;
+
+ }
+
+ const recognition=new webkitSpeechRecognition();
+
+ recognition.lang="en-IN";
+
+ recognition.onstart=()=>document.getElementById("status").textContent="Listening...";
+
+ recognition.onresult=(e)=>{
+
+ const command=e.results[0][0].transcript;
+
+ document.getElementById("status").textContent="You said: "+command;
+
+ if(command.toLowerCase().includes("hello"))speak();
+
+ };
+
+ recognition.onerror=()=>document.getElementById("status").textContent="Microphone unavailable.";recognition.start();
+
+}
+
+</script>
+
+</body>
+
+</html>
